@@ -75,6 +75,7 @@ pyinstaller --onefile --windowed sdf_viewer_final.py
 5. **File → Save** or **Save As…** to write the updated binary
 
 ---
+![SDF Editor screenshot](sdf-editor.png)
 
 ## Data Model
 
