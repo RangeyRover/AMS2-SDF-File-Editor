@@ -214,11 +214,4 @@ If you want to support additional structures:
    * returns an `Element`
 4. Hook it into `scan()` (phase 1 or 2 depending on where it appears)
 
----
 
-## License
-
-Internal / project use (add your preferred license text here).
-
-```
-```
