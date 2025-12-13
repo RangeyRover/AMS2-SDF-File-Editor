@@ -1,0 +1,218 @@
+####################################################################################################
+# SDFBIN DATA FILE V1.0                                                                            #
+#                                                                                                  #
+# There is a hex string before every parameter in [] and type of value in {}. Do not alter these.  #
+# Allowed values for "byte" type: 0 to 255;                                                        #
+# Allowed values for "float" type: -3.4 x to 3.4 x 10^38                                           #
+#                                                                                                  #
+####################################################################################################
+# This file is a translation for a typical Front Independent / Rear Independent Suspension         #
+# To manually edit a file, use this translation as a guide by searching the hex string [xxx],      #
+# then edit the data following the hex string.                                                     #
+# NOTE: Sometimes the ending of the hex string varies, due to varying byte & float formats         #
+# following the hex string                                                                         #
+
+# Body including all rigidly attached parts (wings, barge boards, etc.) 
+# BODY |
+[67 0B 57 AB 01] name=body mass={byte}0 |
+[BB B3 9F 0B 03 00] inertia=({byte}0, {byte}0, {byte}0) |
+[42 44 42 09 FE EA 03 00] pos=({byte}0,{byte}0,{byte}0) |
+[AA B5 DB 49 03 00] Ori=({byte}0, {byte}0, {byte}0) |
+
+# Front spindles 
+# BODY |
+[67 0B 57 AB 21] name=fl_spindle mass={float}18.0 |
+[BB B3 9F 0B A3 02] inertia={float}0.0275, {float}0.0260, {float}0.0245 |
+[42 44 42 09 FE EA 23 02] pos={float}0.67, {byte}0, {float}-1.65 |
+[AA B5 DB 49 03 00] Ori={byte}0, {byte}0, {byte}0 |
+
+# BODY |
+[67 0B 57 AB 21] name=fr_spindle mass={float}18.0 |
+[BB B3 9F 0B A3 02] inertia={float}0.0275, {float}0.0260, {float}0.0245 |
+[42 44 42 09 FE EA 23 02] pos={float}-0.67, {byte}0, {float}-1.65 |
+[AA B5 DB 49 03 00] Ori={byte}0, {byte}0, {byte}0 |
+
+# Front wheels
+# BODY |
+[67 0B 57 AB 21] name=fl_wheel mass={float}25.0 |
+[BB B3 9F 0B A3 02] inertia={float}1.292, {float}0.800, {float}0.800 |
+[42 44 42 09 FE EA 23 02] pos={float}0.67, {byte}0, {float}-1.65 |
+[AA B5 DB 49 03 00] Ori={byte}0, {byte}0, {byte}0 |
+
+# BODY |
+[67 0B 57 AB 21] name=fr_wheel mass={float}25.0 |
+[BB B3 9F 0B A3 02] inertia={float}1.292, {float}0.800, {float}0.800 |
+[42 44 42 09 FE EA 23 02] pos={float}-0.67, {byte}0, {float}-1.65 |
+[AA B5 DB 49 03 00] Ori={byte}0, {byte}0, {byte}0 |
+
+# Rear spindles
+# BODY |
+[67 0B 57 AB 21] name=rl_spindle mass={float}17.0 |
+[BB B3 9F 0B A3 02] inertia={float}0.0275, {float}0.0260, {float}0.0245 |
+[42 44 42 09 FE EA 23 02] pos={float}0.749, {byte}0, {float}1.35 |
+[AA B5 DB 49 03 00] Ori={byte}0, {byte}0, {byte}0 |
+
+#BODY |
+[67 0B 57 AB 21] name=rr_spindle mass={float}17.0 |
+[BB B3 9F 0B A3 02] inertia={float}0.0275, {float}0.260, {float}0.0245 |
+[42 44 42 09 FE EA 23 02] pos={float}-0.749, {byte}0, {float}1.35 |
+[AA B5 DB 49 03 00] Ori={byte}0, {byte}0, {byte}0 |
+
+# Rear wheels
+# BODY |
+[67 0B 57 AB 21] name=rl_wheel mass={float}26.0 |
+[BB B3 9F 0B A3 02] inertia={float}1.446, {float}0.875, {float}0.875 |
+[42 44 42 09 FE EA 23 02] pos={float}0.749, {byte}0, {float}1.35 |
+[AA B5 DB 49 03 00] Ori={byte}0, {byte}0, {byte}0 |
+
+# BODY |
+[67 0B 57 AB 21] name=rr_wheel mass={float}26.0 |
+[BB B3 9F 0B A3 02] inertia={float}1.446, {float}0.875, {float}0.875 |
+[42 44 42 09 FE EA 23 02] pos={float}-0.749, {byte}0, {float}1.35 |
+[AA B5 DB 49 03 00] Ori={byte}0, {byte}0, {byte}0 |
+
+# Fuel in tank is not rigidly attached - it is attached with springs and
+# dampers to simulate movement.  Properties are defined in the HDV file.
+
+# BODY |
+[67 0B 57 AB 21] name=fuel_tank mass={float}(1.0) |
+[BB B3 9F 0B A3 02] inertia=({float}1.0,{float}1.0,{float}1.0) |
+[42 44 42 09 FE EA 03 00] pos=({byte}0,{byte}0,{byte}0) |
+[AA B5 DB 49 03 00] ori=({byte}0,{byte}0,{byte}0) |
+
+# Driver's head is not rigidly attached, and it does NOT affect the vehicle
+# physics.  Position is from the eyepoint defined in the VEH file, while
+# other properties are defined in the head physics file.
+
+# BODY |
+[67 0B 57 AB 21] name=driver_head mass=({float}5.0) |
+[BB B3 9F 0B A3 02] inertia=({float}0.02,{float}0.02,{float}0.02) |
+[42 44 42 09 FE EA 03 00] pos=({byte}0,{byte}0,{byte}0) |
+[AA B5 DB 49 03 00] ori=({byte}0,{byte}0,{byte}0) |
+
+#########################################################################
+#									#
+# Constraints								#
+#									#
+#########################################################################
+
+# Front wheel and spindle connections
+# JOINT&HINGE |
+[1B A2 13 89 7D 23 00] posbody=fl_wheel negbody=fl_spindle pos=fl_wheel axis=({float}-1.0,{byte}0,{byte}0) |
+
+# JOINT&HINGE |
+[24 A2 13 89 7D 23 00] posbody=fr_wheel negbody=fl_spindle pos=fl_wheel axis=({float}1.0,{byte}0,{byte}0) |
+
+# Front left suspension (2 A-arms + 1 steering arm = 5 links)
+# BAR   
+# forward upper arm |
+[42 09 FE EA A3 02] name=fl_fore_upper posbody=body negbody=fl_spindle pos=({float}0.258,{float}0.110,{float}-1.802) |
+[5A 44 C7 E0 A3 02] neg=({float}0.613,{float}0.128,{float}-1.650) |
+
+# BAR  
+# rearward upper arm | 
+[42 09 FE EA A3 02] posbody=body negbody=fl_spindle pos=({float}0.258,{float}0.110,{float}-1.650) |
+[5A 44 C7 E0 A3 02] neg=({float}0.613,{float}0.128,{float}-1.650) |
+
+# BAR 
+# forward lower arm  |
+[42 09 FE EA A3 02] posbody=body negbody=fl_spindle pos=({float}0.200,{float}-0.130,{float}-1.735) |
+[5A 44 C7 E0 A3 02] neg=({float}0.613,{float}-0.132,{float}-1.650) |
+
+# BAR
+# rearward lower arm | 
+[42 09 FE EA A3 02] name=fl_fore_lower posbody=body negbody=fl_spindle pos=({float}0.200,{float}-0.130,{float}-1.621) |
+[5A 44 C7 E0 A3 02] neg=({float}0.613,{float}-0.132,{float}-1.650) |
+
+# BAR 
+# steering arm (must be named for identification) |
+[42 09 FE EA A3 02] name=fl_steering posbody=body negbody=fl_spindle pos=({float}0.200,{float}0.01,{float}-1.700) |
+[5A 44 C7 E0 A3 02] neg=({float}0.606,{float}0.02,{float}-1.742) |
+
+
+# Front right suspension (2 A-arms + 1 steering arm = 5 links)
+# BAR
+# forward upper arm  |
+[42 09 FE EA A3 02] name=fr_fore_upper posbody=body negbody=fr_spindle pos=({float}-0.258,{float}0.110,{float}-1.802) |
+[5A 44 C7 E0 A3 02] neg=({float}-0.613,{float}0.128,{float}-1.650) |
+
+# BAR
+# rearward upper arm | 
+[42 09 FE EA A3 02] posbody=body negbody=fr_spindle pos=({float}-0.258,{float}0.110,{float}-1.574) |
+[5A 44 C7 E0 A3 02] neg=({float}-0.613,{float}0.128,{float}-1.650) |
+
+# BAR
+# forward lower arm  |
+[42 09 FE EA A3 02] posbody=body negbody=fr_spindle pos=({float}-0.200,{float}-0.130,{float}-1.735) |
+[5A 44 C7 E0 A3 02] neg=({float}-0.613,{float}-0.132,{float}-1.650) |
+
+# BAR 
+# rearward lower arm  |
+[42 09 FE EA A3 02] name=fr_fore_lower posbody=body negbody=fr_spindle pos=({float}-0.200,{float}-0.130,{float}-1.621) |
+[5A 44 C7 E0 A3 02] neg=({float}-0.613,{float}-0.132,{float}-1.650) |
+
+# BAR
+# steering arm (must be named for identification) | 
+[42 09 FE EA A3 02] name=fr_steering posbody=body negbody=fr_spindle pos=({float}-0.200,{float}0.01,{float}-1.700) |
+[5A 44 C7 E0 A3 02] neg=({float}-0.606,{float}0.02,{float}-1.742)  |
+
+
+# Rear left suspension (2 A-arms + 1 steering arm = 5 links)
+# BAR 
+# forward upper arm |
+[42 09 FE EA A3 02] name=rl_fore_upper posbody=body negbody=rl_spindle pos=({float}0.150,{float}0.120,{float}1.106) |
+[5A 44 C7 E0 A3 02] neg=({float}0.600,{float}0.135,{float}1.35) |
+
+# BAR
+# rearward upper arm |
+[42 09 FE EA A3 02] posbody=body negbody=rl_spindle pos=({float}0.150,{float}0.120,{float}1.350) |
+[5A 44 C7 E0 A3 02] neg=({float}0.600,{float}0.135,{float}1.35) |
+
+# BAR 
+# forward lower arm |
+[42 09 FE EA A3 02] posbody=body negbody=rl_spindle pos=({float}0.05,{float}-0.140,{float}1.227) |
+[5A 44 C7 E0 A3 02] neg=({float}0.600,{float}-0.145,{float}1.35) |
+
+# BAR
+# rearward lower arm |
+[42 09 FE EA A3 02] name=rl_fore_lower posbody=body negbody=rl_spindle pos=({float}0.05,{float}-0.140,{float}1.450) |
+[5A 44 C7 E0 A3 02] neg=({float}0.600,{float}-0.145,{float}1.35) |
+
+# BAR
+# Tie Rod |
+[42 09 FE EA A3 02] posbody=body negbody=rl_spindle pos=({float}0.050,{float}0.010,{float}1.48) |
+[5A 44 C7 E0 A3 02] neg=({float}0.600,{float}-0.00,{float}1.48) |
+
+# Rear right suspension (2 A-arms + 1 steering arm = 5 links)
+# BAR
+# forward upper arm |
+[42 09 FE EA A3 02] name=rr_fore_upper posbody=body negbody=rr_spindle pos=({float}-0.150,{float}0.120,{float}1.106) |
+[5A 44 C7 E0 A3 02] neg=({float}-0.600,{float}0.135,{float}1.35) |
+
+# BAR
+# rearward upper arm | 
+[42 09 FE EA A3 02] posbody=body negbody=rr_spindle pos=({float}-0.150,{float}0.120,{float}1.350) |
+[5A 44 C7 E0 A3 02] neg=({float}-0.600,{float}0.135,{float}1.35) |
+
+# BAR 
+# forward lower arm |
+[42 09 FE EA A3 02] posbody=body negbody=rr_spindle pos=({float}-0.05,{float}-0.140,{float}1.227) |
+[5A 44 C7 E0 A3 02] neg=({float}-0.600,{float}-0.145,{float}1.35) |
+
+# BAR 
+# rearward lower arm |
+[42 09 FE EA A3 02] name=rr_fore_lower posbody=body negbody=rr_spindle pos=({float}-0.05,{float}-0.140,{float}1.45) |
+[5A 44 C7 E0 A3 02] neg=({float}-0.600,{float}-0.145,{float}1.35) |
+
+# BAR
+# Tie Rod |
+[42 09 FE EA A3 02] posbody=body negbody=rl_spindle pos=({float}-0.05,{float}0.01,{float}1.48) |
+[5A 44 C7 E0 A3 02] neg=({float}-0.600,{float}-0.000,{float}1.48) |
+
+
+# Rear spindle and wheel connections
+# JOINT&HINGE |
+[43 A2 13 89 7D 23 00] posbody=rl_wheel negbody=rl_spindle pos=rl_wheel axis=({float}-1.0,{byte}0,{byte}0) |
+
+# JOINT&HINGE |
+[4C A2 13 89 7D 23 00] posbody=rr_wheel negbody=rr_spindle pos=rr_wheel axis=({float}1.0,{byte}0,{byte}0) |
